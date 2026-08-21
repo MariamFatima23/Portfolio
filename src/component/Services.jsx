@@ -3,112 +3,86 @@ import { useRef } from "react";
 
 const SERVICES = [
   {
-    icon:"🚀",
-    title:"Full Stack Development",
-    desc:"Complete web applications from database to UI. MERN stack, Next.js, REST APIs with clean architecture and best practices.",
-    color:"var(--mint)",
-    gradient:"linear-gradient(135deg, rgba(86,217,185,.12), rgba(86,217,185,.04))",
-    border:"rgba(86,217,185,.25)",
-    tags:["React","Node.js","MongoDB","Express"],
+    num: "01", title: "Full Stack Development",
+    desc: "Complete web applications from database to UI — MERN stack, Next.js, REST APIs with clean, scalable architecture.",
+    tags: ["React", "Node.js", "MongoDB", "Express"],
   },
   {
-    icon:"🎨",
-    title:"Frontend Development",
-    desc:"Pixel-perfect, responsive interfaces with smooth animations. Focus on performance, accessibility and exceptional user experience.",
-    color:"var(--pink)",
-    gradient:"linear-gradient(135deg, rgba(244,114,182,.12), rgba(244,114,182,.04))",
-    border:"rgba(244,114,182,.25)",
-    tags:["React","Next.js","Tailwind","Framer Motion"],
+    num: "02", title: "Frontend Development",
+    desc: "Pixel-perfect, responsive interfaces with smooth animations. Focused on performance and exceptional user experience.",
+    tags: ["React", "Next.js", "Tailwind", "Framer"],
   },
   {
-    icon:"🤖",
-    title:"AI Automation",
-    desc:"Integrate AI into your workflow. LangChain agents, OpenAI API, automated pipelines and smart chatbots for modern businesses.",
-    color:"var(--purple)",
-    gradient:"linear-gradient(135deg, rgba(139,92,246,.12), rgba(139,92,246,.04))",
-    border:"rgba(139,92,246,.25)",
-    tags:["OpenAI","Automation","Agents"],
+    num: "03", title: "AI Automation",
+    desc: "Integrate AI into your workflow — OpenAI API, automated pipelines and smart chatbots built for production.",
+    tags: ["OpenAI", "AI Agents", "Automation"],
   },
   {
-    icon:"📊",
-    title:"Dashboard Development",
-    desc:"Data-rich dashboards with real-time analytics, interactive charts, filters and export features for data-driven decisions.",
-    color:"#fbbf24",
-    gradient:"linear-gradient(135deg, rgba(251,191,36,.1), rgba(251,191,36,.03))",
-    border:"rgba(251,191,36,.25)",
-    tags:["Recharts","React","PostgreSQL"],
+    num: "04", title: "Dashboard & Analytics",
+    desc: "Data-rich dashboards with real-time analytics, interactive charts, role-based access and export features.",
+    tags: ["Recharts", "React", "PostgreSQL"],
   },
 ];
 
 export default function Services() {
   const ref    = useRef();
-  const inView = useInView(ref, { once:true, margin:"-80px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="services" ref={ref}>
+    <section id="services" ref={ref} style={{ background: "var(--cream)" }}>
       <div className="wrap">
-        {/* Header */}
+
         <motion.div
-          initial={{ opacity:0, y:30 }} animate={inView?{opacity:1,y:0}:{}}
-          transition={{ duration:.7 }}
-          style={{ textAlign:"center", marginBottom:"3.5rem" }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
         >
-          <div className="s-label">💼 What I Offer</div>
-          <h2 className="s-title">
-            My <span className="grad-text">Services</span>
-          </h2>
-          <p className="s-sub" style={{ margin:".6rem auto 0" }}>
-            End-to-end solutions tailored to your project needs
-          </p>
+          <div className="sec-eyebrow">
+            <span className="rule" />
+            What I Offer
+          </div>
+          <h2 className="sec-title">My Services</h2>
         </motion.div>
 
-        <div className="services-grid">
-          {SERVICES.map((s,i) => (
+        <div className="srv-grid">
+          {SERVICES.map((s, i) => (
             <motion.div
-              key={i}
-              initial={{ opacity:0, y:40 }}
-              animate={inView?{opacity:1,y:0}:{}}
-              transition={{ delay:.1 + i*.15, duration:.7 }}
-              whileHover={{ y:-6, scale:1.02 }}
-              className="glass service-card"
-              style={{
-                background:s.gradient,
-                borderColor:s.border,
-              }}
+              key={s.num}
+              className="card-cream"
+              initial={{ opacity: 0, y: 28 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.1, duration: 0.65 }}
             >
-              {/* Icon */}
-              <div style={{
-                width:56, height:56, borderRadius:16, margin:"0 auto 1.25rem",
-                background:`${s.color}14`, border:`1px solid ${s.color}30`,
-                display:"flex", alignItems:"center", justifyContent:"center",
-                fontSize:"1.6rem",
-              }}>
-                {s.icon}
-              </div>
-
+              <span className="card-num">{s.num}</span>
               <h3 style={{
-                fontFamily:"var(--font-head)", fontWeight:800,
-                fontSize:"1rem", color:"var(--text)", marginBottom:".65rem",
+                fontFamily: "var(--font-head)", fontWeight: 600,
+                fontSize: "1.1rem", color: "var(--ink)",
+                marginBottom: ".5rem", transition: "color .35s ease",
               }}>
                 {s.title}
               </h3>
-
+              <div style={{
+                width: 22, height: 1, background: "var(--gold)",
+                marginBottom: "1rem", transition: "background .35s ease",
+              }} />
               <p style={{
-                color:"var(--muted)", fontSize:".85rem", lineHeight:1.75,
-                marginBottom:"1.25rem",
+                fontSize: ".85rem", color: "var(--ink-soft)",
+                lineHeight: 1.8, fontWeight: 300,
+                marginBottom: "1.25rem", transition: "color .35s ease",
               }}>
                 {s.desc}
               </p>
-
-              <div style={{ display:"flex", flexWrap:"wrap", justifyContent:"center", gap:".38rem" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: ".4rem" }}>
                 {s.tags.map(t => (
                   <span key={t} style={{
-                    padding:".18rem .6rem", borderRadius:99,
-                    fontSize:".66rem", fontWeight:600,
-                    background:`${s.color}12`,
-                    border:`1px solid ${s.color}28`,
-                    color:s.color,
-                  }}>{t}</span>
+                    fontFamily: "var(--font-body)", fontSize: ".58rem",
+                    letterSpacing: ".1em", textTransform: "uppercase",
+                    color: "var(--wine-soft)", border: "1px solid var(--line)",
+                    borderRadius: "100px", padding: ".2rem .6rem",
+                    background: "var(--cream)", transition: "all .35s ease",
+                  }}>
+                    {t}
+                  </span>
                 ))}
               </div>
             </motion.div>
@@ -117,9 +91,18 @@ export default function Services() {
       </div>
 
       <style>{`
-        .services-grid { display:grid; grid-template-columns:1fr; gap:1.5rem; }
-        @media(min-width:600px)  { .services-grid{ grid-template-columns:repeat(2,1fr); } }
-        @media(min-width:1024px) { .services-grid{ grid-template-columns:repeat(4,1fr); } }
+        .srv-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.1rem;
+        }
+        @media (min-width: 640px)  { .srv-grid { grid-template-columns: repeat(2,1fr); } }
+        @media (min-width: 1200px) { .srv-grid { grid-template-columns: repeat(4,1fr); gap: 1.25rem; } }
+
+        /* wine hover: text goes cream */
+        .card-cream:hover h3 { color: var(--cream) !important; }
+        .card-cream:hover p  { color: rgba(247,239,228,.75) !important; }
+        .card-cream:hover span[style] { color: rgba(247,239,228,.6) !important; border-color: rgba(247,239,228,.2) !important; background: transparent !important; }
       `}</style>
     </section>
   );

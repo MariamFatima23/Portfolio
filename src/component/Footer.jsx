@@ -1,169 +1,174 @@
 import { motion } from "framer-motion";
-import { FiGithub, FiLinkedin, FiMail, FiArrowUp, FiHeart } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from "react-icons/fi";
 import { SiUpwork } from "react-icons/si";
 import { Link } from "react-scroll";
 
 const NAV = [
-  { label:"Home",       to:"home"       },
-  { label:"About",      to:"about"      },
-  { label:"Skills",     to:"skills"     },
-  { label:"Projects",   to:"projects"   },
-  { label:"Experience", to:"experience" },
-  { label:"Contact",    to:"contact"    },
+  { label: "About",      to: "about"      },
+  { label: "Skills",     to: "skills"     },
+  { label: "Projects",   to: "projects"   },
+  { label: "Experience", to: "experience" },
+  { label: "Contact",    to: "contact"    },
 ];
 
 const SOCIALS = [
-  { icon:<FiGithub size={16}/>,   href:"https://github.com/MariamFatima23",                         label:"GitHub",   hc:"var(--text)"   },
-  { icon:<FiLinkedin size={16}/>, href:"https://www.linkedin.com/in/mariam-fatima-b4a8a22a5/",       label:"LinkedIn", hc:"#60a5fa"        },
-  { icon:<SiUpwork size={15}/>,   href:"https://www.upwork.com/freelancers/~01f3336cab792c0fa5",     label:"Upwork",   hc:"#14a800"        },
-  { icon:<FiMail size={16}/>,     href:"mailto:mariamtec23@gmail.com",                               label:"Email",    hc:"var(--mint)"    },
+  { icon: <FiGithub size={15} />,   href: "https://github.com/MariamFatima23",                     label: "GitHub"   },
+  { icon: <FiLinkedin size={15} />, href: "https://www.linkedin.com/in/mariam-fatima-b4a8a22a5/",   label: "LinkedIn" },
+  { icon: <SiUpwork size={14} />,   href: "https://www.upwork.com/freelancers/~01f3336cab792c0fa5", label: "Upwork"   },
+  { icon: <FiMail size={15} />,     href: "mailto:mariamtec23@gmail.com",                           label: "Email"    },
 ];
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop:"1px solid rgba(86,217,185,.12)", position:"relative" }}>
-      {/* Top glow */}
-      <div style={{
-        position:"absolute", top:0, left:"50%", transform:"translateX(-50%)",
-        width:"45%", height:1,
-        background:"linear-gradient(90deg,transparent,var(--mint),var(--pink),transparent)",
-      }}/>
+    <footer style={{
+      background: "var(--cream)",
+      borderTop: "1px solid rgba(201,161,90,0.25)",
+      position: "relative", zIndex: 10,
+    }}>
+      <div className="wrap" style={{ paddingTop: "3rem", paddingBottom: "2rem" }}>
 
-      <div className="wrap" style={{ padding:"4rem 1.5rem 2rem" }}>
-        <div className="footer-grid">
+        {/* Main row: brand | nav links | socials */}
+        <div className="footer-main">
 
           {/* Brand */}
-          <div>
-            <p style={{ fontFamily:"var(--font-head)", fontWeight:900,
-                          fontSize:"1.3rem", marginBottom:".75rem" }}>
-              <span className="grad-text-mp">Mariam</span>
-              <span style={{ color:"var(--mint)" }}>.dev</span>
+          <div className="footer-brand">
+            <p style={{
+              fontFamily: "var(--font-head)", fontStyle: "italic",
+              fontWeight: 600, fontSize: "1.25rem",
+              color: "var(--wine)", marginBottom: ".5rem",
+            }}>
+              Mariam Fatima
             </p>
-            <p style={{ color:"var(--muted)", fontSize:".85rem", lineHeight:1.8,
-                          maxWidth:250, marginBottom:"1.25rem" }}>
-              Building digital experiences with code &amp; creativity 💻✨
+            <p style={{
+              fontFamily: "var(--font-body)", fontSize: ".82rem",
+              color: "var(--ink-soft)", lineHeight: 1.75,
+              fontWeight: 300,
+            }}>
+              Full Stack Developer — building digital<br />experiences with code and craft.
             </p>
-            <div style={{ display:"flex", gap:".55rem" }}>
-              {SOCIALS.map((s,i) => (
-                <motion.a
-                  key={i} href={s.href} target="_blank" rel="noopener noreferrer"
-                  aria-label={s.label} whileHover={{ scale:1.15, y:-3 }}
+          </div>
+
+          {/* Nav links */}
+          <div className="footer-nav">
+            <p style={{
+              fontFamily: "var(--font-body)", fontSize: ".6rem",
+              letterSpacing: ".18em", textTransform: "uppercase",
+              color: "var(--gold)", marginBottom: "1rem",
+            }}>
+              Navigation
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: ".45rem" }}>
+              {NAV.map(l => (
+                <Link
+                  key={l.to} to={l.to} smooth offset={-75} duration={500}
                   style={{
-                    width:34, height:34, borderRadius:9,
-                    display:"flex", alignItems:"center", justifyContent:"center",
-                    background:"rgba(86,217,185,.08)",
-                    border:"1px solid rgba(86,217,185,.18)",
-                    color:"var(--muted)", textDecoration:"none", transition:"color .25s",
+                    fontFamily: "var(--font-body)", fontSize: ".82rem",
+                    color: "var(--ink-soft)", cursor: "pointer",
+                    textDecoration: "none", transition: "color .25s",
+                    display: "flex", alignItems: "center", gap: ".45rem",
                   }}
-                  onMouseEnter={e => e.currentTarget.style.color = s.hc}
-                  onMouseLeave={e => e.currentTarget.style.color = "var(--muted)"}
+                  onMouseEnter={e => e.currentTarget.style.color = "var(--wine)"}
+                  onMouseLeave={e => e.currentTarget.style.color = "var(--ink-soft)"}
+                >
+                  <span style={{ color: "var(--gold)", fontSize: ".45rem" }}>▸</span>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Socials */}
+          <div className="footer-socials-col">
+            <p style={{
+              fontFamily: "var(--font-body)", fontSize: ".6rem",
+              letterSpacing: ".18em", textTransform: "uppercase",
+              color: "var(--gold)", marginBottom: "1rem",
+            }}>
+              Connect
+            </p>
+            <div style={{ display: "flex", gap: ".45rem", flexWrap: "wrap" }}>
+              {SOCIALS.map((s, i) => (
+                <motion.a
+                  key={i} href={s.href}
+                  target="_blank" rel="noopener noreferrer"
+                  aria-label={s.label}
+                  whileHover={{ y: -3 }}
+                  style={{
+                    width: 36, height: 36, borderRadius: "50%",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    border: "1px solid rgba(201,161,90,0.3)",
+                    color: "var(--ink-soft)",
+                    textDecoration: "none",
+                    transition: "border-color .3s, color .3s",
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--wine)"; e.currentTarget.style.color = "var(--wine)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(201,161,90,0.3)"; e.currentTarget.style.color = "var(--ink-soft)"; }}
                 >
                   {s.icon}
                 </motion.a>
               ))}
             </div>
           </div>
-
-          {/* Navigation */}
-          <div>
-            <p style={{ fontFamily:"var(--font-head)", fontWeight:800, color:"var(--text)",
-                          fontSize:".78rem", letterSpacing:".1em", textTransform:"uppercase",
-                          marginBottom:"1rem" }}>
-              Quick Links
-            </p>
-            <div style={{ display:"flex", flexDirection:"column", gap:".5rem" }}>
-              {NAV.map(l => (
-                <Link key={l.to} to={l.to} smooth offset={-68} duration={500}
-                      style={{
-                        color:"var(--muted)", fontSize:".85rem", cursor:"pointer",
-                        textDecoration:"none", transition:"all .25s",
-                        display:"flex", alignItems:"center", gap:".4rem",
-                        fontFamily:"var(--font-body)",
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.color="var(--mint)"; e.currentTarget.style.paddingLeft=".35rem"; }}
-                      onMouseLeave={e => { e.currentTarget.style.color="var(--muted)"; e.currentTarget.style.paddingLeft="0"; }}>
-                  <span style={{ color:"var(--mint)", fontSize:".55rem" }}>▸</span> {l.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Availability card */}
-          <div>
-            <p style={{ fontFamily:"var(--font-head)", fontWeight:800, color:"var(--text)",
-                          fontSize:".78rem", letterSpacing:".1em", textTransform:"uppercase",
-                          marginBottom:"1rem" }}>
-              Work With Me
-            </p>
-            <div className="glass" style={{
-              padding:"1.25rem",
-              background:"linear-gradient(135deg, rgba(86,217,185,.08), rgba(244,114,182,.05))",
-              borderColor:"rgba(86,217,185,.25)",
-            }}>
-              <div style={{ display:"flex", alignItems:"center", gap:".45rem", marginBottom:".5rem" }}>
-                <span className="online-dot"/>
-                <span style={{ color:"#4ade80", fontWeight:700, fontSize:".78rem",
-                                 fontFamily:"var(--font-body)" }}>
-                  Available for hire
-                </span>
-              </div>
-              <p style={{ color:"var(--muted)", fontSize:".82rem", lineHeight:1.65,
-                           marginBottom:".9rem", fontFamily:"var(--font-body)" }}>
-                Open to freelance projects &amp; full-time roles.
-              </p>
-              <Link to="contact" smooth offset={-68} duration={500}>
-                <motion.button
-                  whileHover={{ scale:1.03, y:-1 }}
-                  style={{
-                    padding:".55rem 1.1rem", borderRadius:8, border:"none",
-                    background:"linear-gradient(135deg,var(--mint),#3cc9a8)",
-                    color:"#0B1220", fontWeight:800, fontSize:".78rem",
-                    cursor:"pointer", fontFamily:"var(--font-head)",
-                  }}>
-                  Get In Touch ✨
-                </motion.button>
-              </Link>
-            </div>
-          </div>
         </div>
 
         {/* Divider */}
-        <div className="divider"/>
+        <div className="gold-divider" style={{ margin: "2rem 0 1.25rem" }} />
 
         {/* Bottom bar */}
         <div style={{
-          display:"flex", flexWrap:"wrap", gap:".85rem",
-          justifyContent:"space-between", alignItems:"center",
+          display: "flex", flexWrap: "wrap",
+          justifyContent: "space-between", alignItems: "center",
+          gap: "1rem",
         }}>
-          <p style={{ color:"var(--muted)", fontSize:".78rem", fontFamily:"var(--font-body)" }}>
-            © {new Date().getFullYear()} Mariam.dev · All rights reserved.
+          <p style={{
+            fontFamily: "var(--font-body)", fontSize: ".72rem",
+            color: "var(--ink-soft)",
+          }}>
+            © {new Date().getFullYear()}{" "}
+            <span style={{ color: "var(--wine)" }}>Mariam Fatima</span>.
+            {" "}All rights reserved.
           </p>
-          <p style={{ color:"var(--muted)", fontSize:".78rem",
-                       display:"flex", alignItems:"center", gap:".35rem",
-                       fontFamily:"var(--font-body)" }}>
-            Built with <FiHeart size={12} color="var(--pink)"/> by Mariam
+
+          <p style={{
+            fontFamily: "var(--font-head)", fontStyle: "italic",
+            fontSize: ".8rem", color: "var(--ink-dim)",
+          }}>
+            Designed with confidence.
           </p>
-          <Link to="home" smooth offset={-68} duration={600}>
+
+          <Link to="home" smooth offset={-80} duration={600}>
             <motion.button
-              whileHover={{ scale:1.1, y:-2 }}
+              whileHover={{ y: -3 }}
               style={{
-                width:34, height:34, borderRadius:8,
-                border:"1px solid rgba(86,217,185,.25)",
-                background:"rgba(86,217,185,.08)",
-                color:"var(--mint)", cursor:"pointer",
-                display:"flex", alignItems:"center", justifyContent:"center",
+                width: 34, height: 34, borderRadius: "50%",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                border: "1px solid rgba(201,161,90,0.3)",
+                background: "transparent",
+                color: "var(--ink-soft)", cursor: "pointer",
+                transition: "all .3s",
               }}
-              aria-label="Back to top">
-              <FiArrowUp size={14}/>
+              onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--wine)"; e.currentTarget.style.color = "var(--wine)"; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(201,161,90,0.3)"; e.currentTarget.style.color = "var(--ink-soft)"; }}
+              aria-label="Back to top"
+            >
+              <FiArrowUp size={14} />
             </motion.button>
           </Link>
         </div>
       </div>
 
       <style>{`
-        .footer-grid { display:grid; grid-template-columns:1fr; gap:2rem; margin-bottom:2.5rem; }
-        @media(min-width:600px) { .footer-grid{ grid-template-columns:1fr 1fr; } }
-        @media(min-width:900px) { .footer-grid{ grid-template-columns:1.3fr 1fr 1.2fr; } }
+        .footer-main {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        @media (min-width: 640px) {
+          .footer-main { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        }
+        @media (min-width: 1024px) {
+          .footer-main { grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; }
+        }
       `}</style>
     </footer>
   );

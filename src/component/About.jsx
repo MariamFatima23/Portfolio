@@ -1,181 +1,240 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { FiDownload } from "react-icons/fi";
 import { Link } from "react-scroll";
+import { FiDownload } from "react-icons/fi";
 
-const BADGES = [
-  { label:"React",      color:"#61DAFB", angle:0,   r:140 },
-  { label:"JavaScript",  color:"#F0DB4F", angle:45,  r:145 },
-  { label:"Node.js",    color:"#68A063", angle:90,  r:140 },
-  { label:"MongoDB",    color:"#47A248", angle:135, r:145 },
-  { label:"Next.js",    color:"#ffffff", angle:180, r:140 },
-  { label:"TypeScript", color:"#3178C6", angle:225, r:145 },
-  { label:"Animation",  color:"#FF69B4", angle:270, r:140 },
-  { label:"Tailwind",   color:"#38BDF8", angle:315, r:145 },
+const STATS = [
+  { val: "3+",   label: "Years Exp."  },
+  { val: "10+",  label: "Projects"    },
+  { val: "10+",  label: "Clients"     },
+  { val: "100%", label: "Dedication"  },
 ];
-const FACTS = [
-  { val:"10+", label:"Projects",   color:"var(--mint)"   },
-  { val:"10+", label:"Clients",    color:"var(--pink)"   },
-  { val:"3+",  label:"Years Exp",  color:"var(--purple)" },
-  { val:"5⭐", label:"Rating",     color:"#fbbf24"       },
-];
+
+const TECH = ["React", "Next.js", "Node.js", "MongoDB", "TypeScript", "Tailwind", "Express", "AI/ML"];
 
 export default function About() {
-  const ref  = useRef();
-  const inView = useInView(ref, { once:true, margin:"-100px" });
+  const ref    = useRef();
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" ref={ref}>
+    <section id="about" ref={ref} style={{ background: "var(--cream)" }}>
       <div className="wrap">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity:0, y:30 }} animate={inView?{opacity:1,y:0}:{}}
-          transition={{ duration:.7 }}
-          style={{ textAlign:"center", marginBottom:"3.5rem" }}
-        >
-          <div className="s-label">✦ About Me</div>
-          <h2 className="s-title">
-            Passionate <span className="grad-text">Developer</span>
-          </h2>
-          <p className="s-sub" style={{ margin:".6rem auto 0" }}>
-            Building digital experiences with code and creativity
-          </p>
-        </motion.div>
+        <div className="about-grid">
 
-        <div className="about-layout">
-          {/* LEFT: avatar with badges */}
+          {/* ── Portrait ── */}
           <motion.div
-            initial={{ opacity:0, scale:.8 }}
-            animate={inView?{opacity:1,scale:1}:{}}
-            transition={{ duration:.8, ease:"easeOut" }}
-            style={{ display:"flex", justifyContent:"center" }}
+            className="about-portrait-wrap reveal"
+            initial={{ opacity: 0, x: -30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            <div style={{ position:"relative", width:290, height:290 }}>
-              {/* Profile circle */}
-              <div style={{
-                width:"100%", height:"100%", borderRadius:"50%",
-                background:"linear-gradient(145deg,#1a0d35,#111827)",
-                border:"3px solid rgba(86,217,185,.4)",
-                display:"flex", alignItems:"center", justifyContent:"center",
-                boxShadow:"0 0 50px rgba(86,217,185,.15), 0 0 100px rgba(139,92,246,.1)",
-                position:"relative", overflow:"hidden",
-              }}>
-                <div style={{
-                  position:"absolute", inset:0, borderRadius:"50%",
-                  background:"radial-gradient(circle at 40% 40%, rgba(86,217,185,.1), transparent 65%)",
-                }}/>
-                <div style={{ fontSize:100, zIndex:1 }}>👩‍💻</div>
-              </div>
+            <div className="about-portrait">
+              <div className="about-portrait-frame" />
 
-              {/* Orbit badges */}
-              {BADGES.map((b,i) => {
-                const rad = b.angle * Math.PI / 180;
-                const cx  = 145 + b.r * Math.cos(rad);
-                const cy  = 145 + b.r * Math.sin(rad);
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity:0, scale:0 }}
-                    animate={inView?{opacity:1,scale:1}:{}}
-                    transition={{ delay:.3 + i*.1, type:"spring" }}
-                    whileHover={{ scale:1.15 }}
-                    style={{
-                      position:"absolute", left:cx-32, top:cy-14,
-                      background:"rgba(17,24,39,.92)",
-                      border:`1px solid ${b.color}44`,
-                      borderRadius:8, padding:".25rem .65rem",
-                      fontSize:".67rem", fontWeight:700, color:b.color,
-                      whiteSpace:"nowrap", cursor:"default",
-                      boxShadow:`0 0 12px ${b.color}22`,
-                    }}
-                  >
-                    {b.label}
-                  </motion.div>
-                );
-              })}
+              <img
+                src="/images/mariam.png"
+                alt="Mariam Fatima"
+                style={{
+                  width: "100%", height: "100%",
+                  objectFit: "cover", objectPosition: "top center",
+                  display: "block", position: "relative", zIndex: 1,
+                }}
+                onError={e => {
+                  e.target.style.display = "none";
+                  e.target.parentElement.innerHTML += `
+                    <div style="position:absolute;inset:0;display:flex;align-items:center;
+                    justify-content:center;z-index:1;">
+                      <span style="font-family:var(--font-head);font-style:italic;
+                      font-size:7rem;color:rgba(247,239,228,0.18);font-weight:600;">MF</span>
+                    </div>`;
+                }}
+              />
+            </div>
+
+            {/* Tech stack tags */}
+            <div className="about-tags">
+              {TECH.map((t, i) => (
+                <motion.span
+                  key={t}
+                  className="about-tag"
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={inView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ delay: 0.4 + i * 0.06, type: "spring", stiffness: 200 }}
+                >
+                  {t}
+                </motion.span>
+              ))}
             </div>
           </motion.div>
 
-          {/* RIGHT: text */}
+          {/* ── Text ── */}
           <motion.div
-            initial={{ opacity:0, x:40 }}
-            animate={inView?{opacity:1,x:0}:{}}
-            transition={{ duration:.8, ease:"easeOut", delay:.2 }}
+            initial={{ opacity: 0, x: 30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.9, delay: 0.15 }}
           >
-            <h3 style={{
-              fontFamily:"var(--font-head)", fontWeight:900,
-              fontSize:"clamp(1.5rem,3vw,2rem)",
-              marginBottom:"1.1rem", lineHeight:1.2,
-            }}>
-              Turning ideas into{" "}
-              <span className="grad-text-pp">living products</span>
-            </h3>
-
-            <div style={{ color:"var(--muted)", fontSize:".95rem",
-                           lineHeight:1.85, display:"flex", flexDirection:"column", gap:".9rem",
-                           marginBottom:"1.75rem" }}>
-              <p>
-                I&apos;m a <span style={{color:"var(--mint)",fontWeight:600}}>Full Stack Developer</span>{" "}
-                specializing in MERN Stack, Next.js and AI-powered applications.
-                I build responsive, scalable and user-friendly digital products.
-              </p>
-              <p>
-                From pixel-perfect frontends to robust backend architectures, I deliver complete
-                solutions with a focus on{" "}
-                <span style={{color:"var(--pink)",fontWeight:600}}>user experience</span> and{" "}
-                <span style={{color:"var(--purple)",fontWeight:600}}>performance</span>.
-              </p>
-              <p>
-                Currently exploring the intersection of{" "}
-                <span style={{color:"var(--mint)",fontWeight:600}}>AI automation</span> and
-                modern web — building smart tools that make developers&apos; lives easier.
-              </p>
+            <div className="sec-eyebrow">
+              <span className="rule" />
+              About Me
             </div>
+            <h2 className="sec-title" style={{ marginBottom: "1.5rem" }}>
+              A little about<br />my story.
+            </h2>
+
+            <p style={{ color: "var(--ink-soft)", marginBottom: "1rem", fontSize: ".95rem", lineHeight: 1.9, fontWeight: 300 }}>
+              Hello, I'm{" "}
+              <strong style={{ color: "var(--ink)", fontWeight: 500 }}>Mariam Fatima</strong>
+              , a Full Stack Developer from Rahim Yar Khan, Pakistan. I specialize in building
+              scalable, production-ready web applications using the{" "}
+              <strong style={{ color: "var(--wine)", fontWeight: 500 }}>MERN Stack</strong>,
+              Next.js, and AI-powered tools.
+            </p>
+            <p style={{ color: "var(--ink-soft)", marginBottom: "1.75rem", fontSize: ".95rem", lineHeight: 1.9, fontWeight: 300 }}>
+              From pixel-perfect frontends to robust backend architectures, I deliver complete
+              digital solutions with a focus on{" "}
+              <strong style={{ color: "var(--ink)", fontWeight: 500 }}>user experience</strong>{" "}
+              and{" "}
+              <strong style={{ color: "var(--ink)", fontWeight: 500 }}>performance</strong>.
+              Open to freelance work and full-time opportunities — remote or otherwise.
+            </p>
+
+            {/* Pull quote */}
+            <blockquote className="about-pull">
+              "Code that solves real problems — built with craft, shipped with care."
+            </blockquote>
 
             {/* Stats */}
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:".8rem", marginBottom:"1.75rem" }}>
-              {FACTS.map((f,i) => (
+            <div className="about-stats">
+              {STATS.map((s, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity:0, y:20 }}
-                  animate={inView?{opacity:1,y:0}:{}}
-                  transition={{ delay:.4+i*.1 }}
-                  className="glass"
-                  style={{ padding:".85rem .5rem", textAlign:"center" }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.45 + i * 0.09 }}
                 >
-                  <div style={{ fontSize:"1.35rem", fontWeight:900, color:f.color,
-                                  fontFamily:"var(--font-head)" }}>{f.val}</div>
-                  <div style={{ color:"var(--muted)", fontSize:".68rem",
-                                  marginTop:".2rem", fontWeight:600 }}>{f.label}</div>
+                  <h3 style={{
+                    fontFamily: "var(--font-head)", fontWeight: 600,
+                    fontSize: "2.2rem", color: "var(--wine)", lineHeight: 1,
+                  }}>
+                    {s.val}
+                  </h3>
+                  <span style={{
+                    fontFamily: "var(--font-body)", fontSize: ".6rem",
+                    letterSpacing: ".16em", textTransform: "uppercase",
+                    color: "var(--ink-soft)", display: "block", marginTop: ".35rem",
+                  }}>
+                    {s.label}
+                  </span>
                 </motion.div>
               ))}
             </div>
 
-            {/* CTA */}
-            <div style={{ display:"flex", flexWrap:"wrap", gap:".85rem" }}>
-              <Link to="projects" smooth offset={-68} duration={500}
-                    className="btn-mint" style={{ cursor:"pointer" }}>
-                View Projects →
+            {/* CTAs */}
+            <div style={{ display: "flex", gap: ".9rem", flexWrap: "wrap", alignItems: "center" }}>
+              <Link to="projects" smooth offset={-75} duration={500} className="btn-wine" style={{ cursor: "pointer" }}>
+                <span>View Projects</span>
               </Link>
-              <Link to="contact" smooth offset={-68} duration={500}
-                    className="btn-outline" style={{ cursor:"pointer" }}>
-                Let&apos;s Talk
-              </Link>
+              <a href="/CV/Mariam.pdf" download="Mariam-CV.pdf" className="btn-ghost-wine">
+                <span className="arrow-line" />
+                Download CV
+              </a>
             </div>
           </motion.div>
+
         </div>
       </div>
 
       <style>{`
-        .about-layout {
-          display: grid;
-          grid-template-columns: 1fr;
+        .about-grid {
+          display: flex;
+          flex-direction: column;
           gap: 3rem;
           align-items: center;
         }
-        @media(min-width:860px) {
-          .about-layout { grid-template-columns: 1fr 1.2fr; }
+
+        .about-portrait-wrap {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1.5rem;
+          flex-shrink: 0;
+        }
+
+        .about-portrait {
+          width: 300px; height: 300px;
+          border-radius: 50%;
+          background: linear-gradient(160deg, var(--wine), var(--wine-deep));
+          position: relative; overflow: hidden;
+          border: 4px solid var(--gold);
+          box-shadow: 0 0 0 8px rgba(201,161,90,0.12), 0 20px 60px rgba(92,26,46,0.15);
+        }
+
+        .about-portrait-frame {
+          position: absolute; inset: 12px;
+          border-radius: 50%;
+          border: 1px solid rgba(247,239,228,.18);
+          z-index: 2; pointer-events: none;
+        }
+
+        .about-tags {
+          display: flex; flex-wrap: wrap;
+          gap: .45rem; justify-content: center;
+          max-width: 340px;
+        }
+
+        .about-tag {
+          padding: .22rem .7rem;
+          border: 1px solid rgba(201,161,90,0.3);
+          border-radius: 100px;
+          font-family: var(--font-body);
+          font-size: .6rem;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          color: var(--ink-soft);
+          background: var(--cream);
+          transition: border-color .3s, color .3s, background .3s;
+          cursor: default;
+        }
+        .about-tag:hover {
+          border-color: var(--wine);
+          color: var(--wine);
+          background: var(--cream);
+        }
+
+        .about-pull {
+          border-left: 2px solid var(--gold);
+          padding-left: 1.25rem;
+          margin: 1.5rem 0 2rem;
+          font-family: var(--font-head);
+          font-style: italic;
+          font-size: 1.15rem;
+          color: var(--wine);
+          line-height: 1.6;
+        }
+
+        .about-stats {
+          display: flex;
+          gap: 2.5rem;
+          padding: 1.5rem 0;
+          border-top: 1px solid var(--line);
+          margin-bottom: 2rem;
+          flex-wrap: wrap;
+        }
+
+        @media (min-width: 640px) {
+          .about-portrait { width: 320px; height: 320px; }
+        }
+
+        @media (min-width: 1024px) {
+          .about-grid {
+            flex-direction: row;
+            gap: 5rem;
+            align-items: flex-start;
+          }
+          .about-portrait-wrap { width: auto; }
+          .about-portrait { width: 360px; height: 360px; }
+          .about-tags { justify-content: flex-start; }
         }
       `}</style>
     </section>

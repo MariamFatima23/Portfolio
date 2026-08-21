@@ -4,142 +4,98 @@ import { FiGithub, FiExternalLink } from "react-icons/fi";
 
 const PROJECTS = [
   {
-    id:1,
-    title:"AI Nutrition App",
-    desc: "AI-powered nutrition tracking with personalized meal recommendations. Users can scan food, get instant nutritional info and AI-generated diet plans.",
-    tags: ["React","Node.js","MongoDB","OpenAI API"],
-    gradient:"linear-gradient(135deg,#56D9B9,#8B5CF6)",
-    emoji:"🥗",
-    github:"https://github.com",
-    featured:true,
+    n: "01", title: "AI Nutrition App",
+    desc: "AI-powered nutrition tracking with personalized meal recommendations and AI-generated diet plans.",
+    tags: ["React", "Node.js", "MongoDB", "OpenAI"],
+    github: "https://github.com/MariamFatima23", live: null,
   },
   {
-    id:2,
-    title:"Skill Center E-Portal",
-    desc: "A modern e-learning platform where users can browse courses, enroll, and manage their learning experience with a secure authentication system and dynamic admin dashboard..",
-    tags: ["Next.js","MongoDB","Cloudinary","Tailwind"],
-    gradient:"linear-gradient(135deg,#F472B6,#8B5CF6)",
-    emoji:"🎓",
-    github:"https://github.com",
-    featured:true,
+    n: "02", title: "Skill Center E-Portal",
+    desc: "Modern e-learning platform with course browsing, enrollment, secure auth and dynamic admin dashboard.",
+    tags: ["Next.js", "MongoDB", "Cloudinary", "Tailwind"],
+    github: "https://github.com/MariamFatima23", live: null,
   },
   {
-    id:3,
-    title:"Hamza Investment Dashboard",
-    desc: " Hamza Invest is an investment-focused platform that provides users with a structured interface to explore investment opportunities and manage financial information. It includes a responsive design, user-friendly dashboard, and secure data management features.",
-    tags: ["React","Recharts","Node.js","PostgreSQL"],
-    gradient:"linear-gradient(135deg,#8B5CF6,#56D9B9)",
-    emoji:"📊",
-    github:"https://github.com",
-    featured:true,
+    n: "03", title: "Hamza Investment Dashboard",
+    desc: "Investment platform with structured interface to explore opportunities and manage financial data.",
+    tags: ["React", "Recharts", "Node.js", "PostgreSQL"],
+    github: "https://github.com/MariamFatima23", live: null,
   },
   {
-    
-    id:4,
-    title:"Nivessa",
-    desc: "Nivessa is a modern web platform designed with a clean and responsive interface to deliver a smooth user experience. The project focuses on intuitive navigation, modern UI components, and scalable architecture for future enhancements.",
-    tags: ["React","Express","MongoDB","Stripe"],
-    gradient:"linear-gradient(135deg,#F472B6,#56D9B9)",
-    emoji:"🛒",
-    github:"https://github.com",
+    n: "04", title: "Nivessa",
+    desc: "Modern web platform with clean responsive UI, intuitive navigation and scalable architecture.",
+    tags: ["React", "Express", "MongoDB", "Stripe"],
+    github: "https://github.com/MariamFatima23", live: null,
   },
- 
- 
 ];
 
-function ProjectCard({ project, index, inView }) {
+function ProjectRow({ p, inView, delay }) {
   const [hov, setHov] = useState(false);
 
   return (
     <motion.div
-      initial={{ opacity:0, y:50 }}
-      animate={inView?{opacity:1,y:0}:{}}
-      transition={{ delay:index*.12, duration:.7 }}
-      whileHover={{ y:-10, scale:1.02 }}
-      onHoverStart={() => setHov(true)}
-      onHoverEnd={() => setHov(false)}
-      className="proj-card glass"
-      style={{
-        display:"flex", flexDirection:"column",
-        borderColor: hov ? "rgba(86,217,185,.45)" : "rgba(86,217,185,.15)",
-        boxShadow: hov
-          ? "0 0 0 1px rgba(86,217,185,.15), 0 25px 60px rgba(86,217,185,.1), 0 0 60px rgba(139,92,246,.08)"
-          : "none",
-        transition:"border-color .35s, box-shadow .35s",
-      }}
+      className="proj-row"
+      style={{ background: hov ? "rgba(92,26,46,0.04)" : "transparent" }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay, duration: 0.6 }}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
     >
-      {/* Image area */}
-      <div className="proj-img-wrap">
-        <div className="proj-img-placeholder" style={{
-          background: project.gradient, display:"flex",
-          alignItems:"center", justifyContent:"center", flexDirection:"column",
-          gap:".5rem",
-        }}>
-          <span style={{ fontSize:"3rem" }}>{project.emoji}</span>
-          {project.featured && (
-            <span style={{
-              background:"rgba(0,0,0,.35)", padding:".2rem .7rem",
-              borderRadius:99, fontSize:".65rem", fontWeight:700, color:"#fff",
-            }}>⭐ Featured</span>
-          )}
-        </div>
-        {/* Gradient overlay on hover */}
-        <div style={{
-          position:"absolute", inset:0,
-          background: hov ? "rgba(0,0,0,.25)" : "rgba(0,0,0,0)",
-          transition:"background .35s",
-        }}/>
+      <span className="proj-num">{p.n}</span>
+
+      <div className="proj-main">
+        <h3
+          className="proj-title"
+          style={{
+            transform: hov ? "translateX(10px)" : "translateX(0)",
+            color: hov ? "var(--wine)" : "var(--ink)",
+          }}
+        >
+          {p.title}
+        </h3>
+        <p className="proj-desc">{p.desc}</p>
       </div>
 
-      {/* Content */}
-      <div style={{ padding:"1.35rem", display:"flex", flexDirection:"column",
-                     flex:1 }}>
-        <h3 style={{
-          fontFamily:"var(--font-head)", fontWeight:800, fontSize:"1rem",
-          marginBottom:".5rem", color: hov ? "var(--mint)" : "var(--text)",
-          transition:"color .3s",
-        }}>
-          {project.title}
-        </h3>
+      <div className="proj-tags">
+        {p.tags.map(t => (
+          <span key={t} className="proj-tag">{t}</span>
+        ))}
+      </div>
 
-        <p style={{ color:"var(--muted)", fontSize:".83rem", lineHeight:1.65,
-                     marginBottom:"1rem", flex:1,
-                     display:"-webkit-box", WebkitLineClamp:3,
-                     WebkitBoxOrient:"vertical", overflow:"hidden" }}>
-          {project.desc}
-        </p>
-
-        {/* Tags */}
-        <div style={{ display:"flex", flexWrap:"wrap", gap:".35rem", marginBottom:"1.1rem" }}>
-          {project.tags.map(t => (
-            <span key={t} style={{
-              padding:".2rem .6rem", borderRadius:99, fontSize:".66rem", fontWeight:600,
-              background:"rgba(86,217,185,.08)", border:"1px solid rgba(86,217,185,.22)",
-              color:"var(--mint)",
-            }}>{t}</span>
-          ))}
-        </div>
-
-        {/* Links */}
-        <div style={{ display:"flex", gap:"1rem",
-                       borderTop:"1px solid rgba(86,217,185,.1)", paddingTop:".9rem" }}>
-          {[
-            { icon:<FiGithub size={14}/>, label:"Code",      href:project.github, hc:"var(--text)" },
-          ].map((lk,i) => (
-            <a key={i} href={lk.href} target="_blank" rel="noopener noreferrer"
-               style={{
-                 display:"flex", alignItems:"center", gap:".4rem",
-                 color:"var(--muted)", textDecoration:"none",
-                 fontSize:".8rem", fontWeight:700, transition:"color .25s",
-                 fontFamily:"var(--font-body)",
-               }}
-               onMouseEnter={e => e.currentTarget.style.color = lk.hc}
-               onMouseLeave={e => e.currentTarget.style.color = "var(--muted)"}
-            >
-              {lk.icon} {lk.label}
-            </a>
-          ))}
-        </div>
+      <div className="proj-links">
+        <motion.a
+          href={p.github} target="_blank" rel="noopener noreferrer"
+          aria-label="GitHub" whileHover={{ scale: 1.12 }}
+          style={{
+            width: 36, height: 36, borderRadius: "50%",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            border: "1px solid var(--line)",
+            color: "var(--ink-soft)", textDecoration: "none",
+            transition: "all .3s",
+          }}
+          onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--wine)"; e.currentTarget.style.color = "var(--wine)"; }}
+          onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--line)";  e.currentTarget.style.color = "var(--ink-soft)"; }}
+        >
+          <FiGithub size={14} />
+        </motion.a>
+        {p.live && (
+          <motion.a
+            href={p.live} target="_blank" rel="noopener noreferrer"
+            aria-label="Live" whileHover={{ scale: 1.12 }}
+            style={{
+              width: 36, height: 36, borderRadius: "50%",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              border: "1px solid var(--line)",
+              color: "var(--ink-soft)", textDecoration: "none",
+              transition: "all .3s",
+            }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--wine)"; e.currentTarget.style.color = "var(--wine)"; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--line)";  e.currentTarget.style.color = "var(--ink-soft)"; }}
+          >
+            <FiExternalLink size={14} />
+          </motion.a>
+        )}
       </div>
     </motion.div>
   );
@@ -147,51 +103,127 @@ function ProjectCard({ project, index, inView }) {
 
 export default function Projects() {
   const ref    = useRef();
-  const inView = useInView(ref, { once:true, margin:"-60px" });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="projects" ref={ref}
-             style={{ background:"rgba(17,24,39,.3)" }}>
+    <section id="projects" ref={ref} style={{ background: "var(--cream)" }}>
       <div className="wrap">
-        {/* Header */}
+
         <motion.div
-          initial={{ opacity:0, y:30 }} animate={inView?{opacity:1,y:0}:{}}
-          transition={{ duration:.7 }}
-          style={{ textAlign:"center", marginBottom:"3rem" }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
         >
-          <div className="s-label">🚀 Portfolio</div>
-          <h2 className="s-title">
-            Featured <span className="grad-text">Projects</span>
-          </h2>
-          <p className="s-sub" style={{ margin:".6rem auto 0" }}>
-            Real-world applications built with passion and purpose
-          </p>
+          <div className="sec-eyebrow">
+            <span className="rule" />
+            Selected Work
+          </div>
+          <h2 className="sec-title">Projects I'm<br />proud of.</h2>
         </motion.div>
 
-        {/* Grid */}
-        <div className="proj-grid">
-          {PROJECTS.map((p,i) => (
-            <ProjectCard key={p.id} project={p} index={i} inView={inView}/>
+        <div style={{ borderTop: "1px solid var(--line)" }}>
+          {PROJECTS.map((p, i) => (
+            <ProjectRow key={p.n} p={p} inView={inView} delay={0.1 + i * 0.1} />
           ))}
         </div>
 
-        {/* CTA */}
         <motion.div
-          initial={{ opacity:0 }} animate={inView?{opacity:1}:{}}
-          transition={{ delay:.8 }}
-          style={{ textAlign:"center", marginTop:"3rem" }}
+          style={{ textAlign: "center", marginTop: "3rem" }}
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.7 }}
         >
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer"
-             className="btn-outline">
-            <FiGithub size={16}/> View All on GitHub
+          <a
+            href="https://github.com/MariamFatima23"
+            target="_blank" rel="noopener noreferrer"
+            className="btn-ghost-wine"
+          >
+            <span className="arrow-line" />
+            View all on GitHub
           </a>
         </motion.div>
       </div>
 
       <style>{`
-        .proj-grid { display:grid; grid-template-columns:1fr; gap:1.5rem; }
-        @media(min-width:600px)  { .proj-grid{ grid-template-columns:repeat(2,1fr); } }
-        @media(min-width:1024px) { .proj-grid{ grid-template-columns:repeat(3,1fr); } }
+        .proj-row {
+          display: grid;
+          grid-template-columns: 2.5rem 1fr;
+          gap: 1rem 1.25rem;
+          align-items: start;
+          padding: 1.75rem .75rem;
+          border-bottom: 1px solid var(--line);
+          border-radius: 10px;
+          transition: background .35s ease;
+          cursor: default;
+        }
+
+        .proj-num {
+          font-family: var(--font-head);
+          font-style: italic;
+          color: var(--gold);
+          font-size: .9rem;
+          padding-top: .25rem;
+        }
+
+        .proj-main { grid-column: 2; }
+
+        .proj-title {
+          font-family: var(--font-head);
+          font-weight: 600;
+          font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+          line-height: 1.1;
+          margin-bottom: .4rem;
+          transition: color .35s ease, transform .35s ease;
+        }
+
+        .proj-desc {
+          font-size: .82rem;
+          color: var(--ink-soft);
+          line-height: 1.75;
+          font-weight: 300;
+          max-width: 500px;
+        }
+
+        .proj-tags {
+          display: none;
+          gap: .45rem;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+
+        .proj-tag {
+          font-family: var(--font-body);
+          font-size: .6rem;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          color: var(--wine-soft);
+          border: 1px solid rgba(201,161,90,0.3);
+          border-radius: 100px;
+          padding: .25rem .7rem;
+          background: transparent;
+        }
+
+        .proj-links {
+          display: flex;
+          gap: .4rem;
+          align-items: center;
+          padding-top: .75rem;
+          grid-column: 2;
+        }
+
+        @media (min-width: 700px) {
+          .proj-row {
+            grid-template-columns: 3rem 1fr auto auto;
+            align-items: center;
+          }
+          .proj-main  { grid-column: auto; }
+          .proj-tags  { display: flex; }
+          .proj-links { grid-column: auto; padding-top: 0; }
+        }
+
+        @media (min-width: 1024px) {
+          .proj-row { padding: 2.1rem 1rem; gap: 1.5rem; }
+        }
       `}</style>
     </section>
   );
